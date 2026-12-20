@@ -86,16 +86,43 @@ export function escapeCsvCell(v: string | number): string {
   return s;
 }
 
-export function downloadCsv(filename: string, headers: string[], rows: (string | number)[][]) {
-  const csv = [
-    headers.map((h) => escapeCsvCell(h)).join(","),
-    ...rows.map((r) => r.map((cell) => escapeCsvCell(cell)).join(",")),
-  ].join("\r\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+export type CsvExportNoticeHandler = (type: "ok" | "err", message: string) => void;
+
+let csvExportNotifier: CsvExportNoticeHandler | null = null;
+
+export function setCsvExportNotifier(handler: CsvExportNoticeHandler | null) {
+  csvExportNotifier = handler;
+}
+
+export function downloadCsv(
+  filename: string,
+  headers: string[],
+  rows: (string | number)[][]
+): boolean {
+  let url: string | null = null;
+  try {
+    const csv = [
+      headers.map((h) => escapeCsvCell(h)).join(","),
+      ...rows.map((r) => r.map((cell) => escapeCsvCell(cell)).join(",")),
+    ].join("\r\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    const revokeTarget = url;
+    setTimeout(() => URL.revokeObjectURL(revokeTarget), 1000);
+    csvExportNotifier?.("ok", `CSVをダウンロードフォルダへ保存しました: ${filename}`);
+    return true;
+  } catch (e) {
+    if (url) {
+      URL.revokeObjectURL(url);
+    }
+    const reason = e instanceof Error ? e.message : String(e);
+    csvExportNotifier?.("err", `CSVの保存に失敗しました (${filename}): ${reason}`);
+    return false;
+  }
 }

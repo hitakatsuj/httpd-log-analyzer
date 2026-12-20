@@ -33,7 +33,13 @@ import type {
   NavTab,
   ProjectInfo,
 } from "./types";
-import { formatBytes, formatDuration, formatExact, formatNumber } from "./utils/format";
+import {
+  formatBytes,
+  formatDuration,
+  formatExact,
+  formatNumber,
+  setCsvExportNotifier,
+} from "./utils/format";
 import { TrafficTab } from "./components/TrafficTab";
 import { GeographyTab } from "./components/GeographyTab";
 import { ContentClientsTab } from "./components/ContentClientsTab";
@@ -87,6 +93,11 @@ export default function App() {
       setToast((cur) => (cur?.text === text ? null : cur));
     }, 5500);
   }, []);
+
+  useEffect(() => {
+    setCsvExportNotifier(showToast);
+    return () => setCsvExportNotifier(null);
+  }, [showToast]);
 
   const refreshProjects = useCallback(async (selectId?: number) => {
     const list = await invoke<ProjectInfo[]>("list_projects");
