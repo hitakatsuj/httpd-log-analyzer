@@ -1,0 +1,25 @@
+# 依存・ビルド生成物
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# 配布物・実データ
+portable/
+data/
+sample/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.gz
+*.zip
+*.mmdb
+
+# 環境・個人設定
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.code-workspace

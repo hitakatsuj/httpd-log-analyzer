@@ -1,0 +1,140 @@
+THIRD-PARTY SOFTWARE AND DATA NOTICES
+=====================================
+httpd Log Analyzer includes or depends on the following third-party components.
+
+------------------------------------------------------------------------
+1. GeoIP Database
+------------------------------------------------------------------------
+- DB-IP Lite (City & ASN MMDB)
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  Source : https://db-ip.com
+  URL    : https://creativecommons.org/licenses/by/4.0/
+  Notice : IP Geolocation by DB-IP (https://db-ip.com)
+
+------------------------------------------------------------------------
+2. Frontend / JavaScript Packages (Runtime Dependencies)
+------------------------------------------------------------------------
+- @tauri-apps/api v2.12.5
+  License: Apache-2.0 OR MIT
+  Source : git+https://github.com/tauri-apps/tauri.git
+- @tauri-apps/plugin-dialog v2.8.4
+  License: MIT OR Apache-2.0
+  Source : https://github.com/tauri-apps/plugins-workspace
+- echarts v6.1.0
+  License: Apache-2.0
+  Source : git+https://github.com/apache/echarts.git
+- lucide-react v0.460.0
+  License: ISC
+  Source : https://github.com/lucide-icons/lucide.git
+- react v18.3.1
+  License: MIT
+  Source : https://github.com/facebook/react.git
+- react-dom v18.3.1
+  License: MIT
+  Source : https://github.com/facebook/react.git
+- topojson-client v3.1.0
+  License: ISC
+  Source : https://github.com/topojson/topojson-client.git
+- world-atlas v2.0.2
+  License: ISC
+  Source : https://github.com/topojson/world-atlas.git
+
+------------------------------------------------------------------------
+3. Rust Crates (Direct & Major Dependencies from Cargo Metadata)
+------------------------------------------------------------------------
+- anyhow v1.0.105
+  License: MIT OR Apache-2.0
+  Source : https://github.com/dtolnay/anyhow
+- bzip2 v0.5.2
+  License: MIT OR Apache-2.0
+  Source : https://github.com/trifectatechfoundation/bzip2-rs
+- chrono v0.4.45
+  License: MIT OR Apache-2.0
+  Source : https://github.com/chronotope/chrono
+- flate2 v1.1.11
+  License: MIT OR Apache-2.0
+  Source : https://github.com/rust-lang/flate2-rs
+- futures-util v0.3.34
+  License: MIT OR Apache-2.0
+  Source : https://github.com/rust-lang/futures-rs
+- hyper v1.13.0
+  License: MIT
+  Source : https://github.com/hyperium/hyper
+- libsqlite3-sys v0.30.1
+  License: MIT
+  Source : https://github.com/rusqlite/rusqlite
+- maxminddb v0.24.0
+  License: ISC
+  Source : https://github.com/oschwald/maxminddb-rust
+- rayon v1.12.0
+  License: MIT OR Apache-2.0
+  Source : https://github.com/rayon-rs/rayon
+- reqwest v0.12.28
+  License: MIT OR Apache-2.0
+  Source : https://github.com/seanmonstar/reqwest
+- ring v0.17.14
+  License: Apache-2.0 AND ISC
+  Source : https://github.com/briansmith/ring
+- rusqlite v0.32.1
+  License: MIT
+  Source : https://github.com/rusqlite/rusqlite
+- rustc-hash v2.1.3
+  License: Apache-2.0 OR MIT
+  Source : https://github.com/rust-lang/rustc-hash
+- rustls v0.23.46
+  License: Apache-2.0 OR ISC OR MIT
+  Source : https://github.com/rustls/rustls
+- serde v1.0.229
+  License: MIT OR Apache-2.0
+  Source : https://github.com/serde-rs/serde
+- serde_json v1.0.154
+  License: MIT OR Apache-2.0
+  Source : https://github.com/serde-rs/json
+- tao v0.37.3
+  License: Apache-2.0
+  Source : https://github.com/tauri-apps/tao
+- tar v0.4.46
+  License: MIT OR Apache-2.0
+  Source : https://github.com/composefs/tar-rs
+- tauri v2.12.7
+  License: Apache-2.0 OR MIT
+  Source : https://github.com/tauri-apps/tauri
+- tauri-build v2.7.6
+  License: Apache-2.0 OR MIT
+  Source : https://github.com/tauri-apps/tauri
+- tauri-plugin-dialog v2.8.4
+  License: Apache-2.0 OR MIT
+  Source : https://github.com/tauri-apps/plugins-workspace
+- thiserror v2.0.21
+  License: MIT OR Apache-2.0
+  Source : https://github.com/dtolnay/thiserror
+- tokio v1.54.1
+  License: MIT
+  Source : https://github.com/tokio-rs/tokio
+- tokio-rustls v0.26.6
+  License: MIT OR Apache-2.0
+  Source : https://github.com/rustls/tokio-rustls
+- url v2.5.9
+  License: MIT OR Apache-2.0
+  Source : https://github.com/servo/rust-url
+- walkdir v2.5.1
+  License: Unlicense/MIT
+  Source : https://github.com/BurntSushi/walkdir
+- webpki-roots v1.0.12
+  License: CDLA-Permissive-2.0
+  Source : https://github.com/rustls/webpki-roots
+- webview2-com v0.39.1
+  License: MIT
+  Source : https://github.com/wravery/webview2-rs
+- wry v0.57.4
+  License: Apache-2.0 OR MIT
+  Source : https://github.com/tauri-apps/wry
+- zip v2.6.1
+  License: MIT
+  Source : https://github.com/zip-rs/zip2.git
+- zstd v0.13.6
+  License: BSD-3-Clause
+  Source : https://github.com/gyscos/zstd-rs
+
+Note: SQLite (bundled via rusqlite / libsqlite3-sys) is in the Public Domain (https://www.sqlite.org/copyright.html).
+Standard OSI license texts (Apache-2.0, MIT, ISC) are available at https://opensource.org/licenses/.
