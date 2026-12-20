@@ -1,6 +1,6 @@
 [package]
 name = "httpd-log-analyzer"
-version = "0.1.0"
+version = "0.1.1"
 description = "High-speed Apache HTTP Server Combined Log Analyzer for Windows"
 authors = ["httpd Log Analyzer Contributors"]
 edition = "2021"
